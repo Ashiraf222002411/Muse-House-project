@@ -1,0 +1,151 @@
+/* ── Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ── CSS Custom properties ─────────────────────────── */
+:root {
+  --gold: #C9A84C;
+  --deep-purple: #2D0B4E;
+  --dark-purple: #1A0533;
+}
+
+/* ── Keyframes ─────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawUnderline {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Animation utility classes ─────────────────────── */
+.animate-fade-up-0  { animation: fadeUp 0.7s ease-out 0.0s both; }
+.animate-fade-up-1  { animation: fadeUp 0.7s ease-out 0.15s both; }
+.animate-fade-up-2  { animation: fadeUp 0.7s ease-out 0.3s both; }
+.animate-fade-up-sub{ animation: fadeUp 0.7s ease-out 0.5s both; }
+.animate-fade-in-btn{ animation: fadeIn 0.7s ease-out 0.7s both; }
+.animate-slide-up-stats { animation: slideUp 0.7s ease-out 0.9s both; }
+
+.animate-underline {
+  transform-origin: left;
+  animation: drawUnderline 1.2s ease-out 1.0s both;
+}
+
+/* ── Respect reduced-motion ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up-0,
+  .animate-fade-up-1,
+  .animate-fade-up-2,
+  .animate-fade-up-sub,
+  .animate-fade-in-btn,
+  .animate-slide-up-stats,
+  .animate-underline {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Navbar responsive visibility ─────────────────── */
+.nav-desktop { display: none; }
+.nav-mobile  { display: flex; }
+
+@media (min-width: 768px) {
+  .nav-desktop { display: flex; }
+  .nav-mobile  { display: none; }
+}
+
+/* ── Artist card: tablet only ──────────────────────── */
+.artist-card { display: none; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .artist-card { display: flex; flex-direction: column; }
+}
+
+/* ── Stats grid responsive ─────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+/* ── Marketplace artwork grid ──────────────────────── */
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 640px)  { .marketplace-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .marketplace-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ── Artists grid ──────────────────────────────────── */
+.artists-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 640px)  { .artists-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .artists-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* ── Workshops grid ────────────────────────────────── */
+.workshops-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .workshops-grid { grid-template-columns: repeat(2, 1fr); }
+  /* Featured card spans both columns */
+  .workshop-featured { flex-direction: row !important; }
+}
+
+/* ── Sponsors grid ─────────────────────────────────── */
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (min-width: 480px)  { .sponsors-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px)  { .sponsors-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .sponsors-grid { grid-template-columns: repeat(6, 1fr); } }
+
+/* ── Footer grid ───────────────────────────────────── */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px 32px;
+}
+.footer-brand { grid-column: span 1; }
+@media (min-width: 640px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-brand { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; }
+  .footer-brand { grid-column: span 1; }
+}
+
+/* ── Smooth scroll ─────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* ── Global resets ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--deep-purple); }
